@@ -116,6 +116,7 @@ export default function Footer() {
         { label: t("footer.servicesOverview"), href: "/services" },
         { label: t("footer.industriesOverview"), href: "/industries" },
         { label: t("footer.projects"), href: "/projects" },
+        { label: isRtl ? "المدونة (بالإنجليزية)" : "Blog", href: "/blog" },
         { label: t("footer.faq"), href: "/contact" },
         { label: t("footer.privacy"), href: "/privacy" },
         { label: t("footer.terms"), href: "/terms" },
