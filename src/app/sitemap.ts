@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { BLOG_ORIGIN, publishedPosts } from "@/lib/editorial-blog";
 import { SERVICE_SLUGS } from "@/lib/service-slugs";
 import { absoluteUrl, PAGE_SEO } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -12,7 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const posts = publishedPosts();
+
   return [
+    { url: `${BLOG_ORIGIN}/blog`, changeFrequency: "daily" },
+    ...posts.map((post) => ({ url: `${BLOG_ORIGIN}/blog/${post.slug}`, lastModified: new Date(post.publishAt), changeFrequency: "monthly" as const })),
     {
       url: absoluteUrl(PAGE_SEO.home.path),
       lastModified,
