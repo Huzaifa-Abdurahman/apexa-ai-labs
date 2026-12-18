@@ -1,4 +1,5 @@
 import { gunzipSync } from "node:zlib";
+import { standaloneEditorialPosts } from "./editorial-standalone";
 
 export const BLOG_ORIGIN = "https://www.apexaailabs.com";
 export const BLOG_TITLE = "Practical AI and software guides";
@@ -40,7 +41,7 @@ function allPosts(): EditorialPost[] {
 }
 
 export function publishedPosts(now = Date.now()): EditorialPost[] {
-  return allPosts()
+  return [...allPosts(), ...standaloneEditorialPosts]
     .filter((post) => Date.parse(post.publishAt) <= now)
     .sort((a, b) => b.publishAt.localeCompare(a.publishAt));
 }
