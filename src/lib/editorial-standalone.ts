@@ -821,4 +821,362 @@ export const standaloneEditorialPosts: EditorialPost[] = [
       }
     ]
   }
+,
+
+  {
+    "slug": "customer-portal-file-upload-checklist",
+    "title": "Customer Portal File Uploads: What to Test Before Launch",
+    "seoTitle": "Customer Portal File Upload Security Checklist",
+    "description": "Test document limits, upload status, file access and deletion before a customer portal accepts real attachments.",
+    "category": "Custom software",
+    "keyword": "customer portal file upload checklist",
+    "relatedKeywords": [
+      "secure document portal",
+      "file upload acceptance test"
+    ],
+    "publishAt": "2026-12-25T05:45:00.000Z",
+    "cover": "/editorial/website-launch-checklist-rollback-plan.webp",
+    "alt": "Three website launch stages connected in order: preview, live check and restore.",
+    "summary": "A useful customer upload portal accepts the documents your staff actually need, rejects unsupported files without losing the user’s work, and restricts retrieval to the right account. Ask for evidence of those controls before receiving customer records.",
+    "intro": "Customers may need to attach a purchase order or a photograph to a support request. Staff need the document associated with the right case, not another file in an inbox. Treat file receipt, validation and access as different stages of the process.",
+    "sections": [
+      {
+        "heading": "Agree what you need to receive",
+        "paragraphs": [
+          "List formats, maximum sizes, number of files per case and the reason each is needed. If staff only need PDF and image evidence, avoid accepting arbitrary archives or executable formats. Record whether the original must remain available, and who is allowed to replace it."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Test status rather than a green button",
+        "paragraphs": [
+          "Illustrative test: a customer attaches a two-page test PDF to case C-21. The portal confirms the upload, then shows whether it is still being checked or is ready for staff. Interrupt a second test upload and ensure its partial content is not presented as complete. A rejected file should leave the rest of the form available for correction."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Keep files private and validate on the server",
+        "paragraphs": [
+          "OWASP recommends multiple controls including allowed types, generated filenames, size limits and storage away from directly executable website paths. An extension alone cannot prove the contents are safe. In an isolated test environment, use benign sample files that fit or fail the agreed rules; ask the developer to explain additional screening rather than putting suspicious payloads on a production site."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Verify retrieval and retention",
+        "paragraphs": [
+          "With two test accounts, confirm one cannot open the other account’s attachment just by receiving its address. Confirm authorized staff can open the approved document and see which case it belongs to. Agree retention and deletion with the business owner; check both the visible portal and documented handling of retained copies. Save a result for each allowed, rejected and inaccessible file."
+        ],
+        "points": []
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a successful upload mean the document is approved?",
+        "answer": "No. A receipt and the result of validation or review should be distinct."
+      },
+      {
+        "question": "Should customers receive a public file URL?",
+        "answer": "For private records, access should be restricted; test actual download permissions rather than relying on an obscure address."
+      }
+    ],
+    "links": [
+      {
+        "label": "OWASP: File upload guidance",
+        "href": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      },
+      {
+        "label": "Related guide: Access control",
+        "href": "https://www.apexaailabs.com/blog/custom-software-access-control-checklist"
+      },
+      {
+        "label": "Apexa AI Labs: Custom software",
+        "href": "https://www.apexaailabs.com/services/software"
+      }
+    ]
+  },
+  {
+    "slug": "order-notification-outbox-test",
+    "title": "Prevent Missing Order Notifications with an Outbox Test",
+    "seoTitle": "Order Notification Outbox Acceptance Test",
+    "description": "Verify that a confirmed order survives a notification outage and that recovery does not create duplicate downstream work.",
+    "category": "Integrations",
+    "keyword": "order notification outbox test",
+    "relatedKeywords": [
+      "transactional outbox business example",
+      "reliable order notifications"
+    ],
+    "publishAt": "2026-12-25T05:45:00.000Z",
+    "cover": "/editorial/automation-handover-runbook.webp",
+    "alt": "A workflow handover folder with owner, stop, resume and recovery markers.",
+    "summary": "If an order is saved but sending the notification fails, the system needs durable evidence of the outstanding message. A transactional outbox is one way to record the order and its pending event together so recovery can happen independently.",
+    "intro": "Consider a small order workflow where the office cannot begin fulfilment until an external scheduler receives a record. A successful customer confirmation is only the first part; the office must be able to trace the order through the handoff.",
+    "sections": [
+      {
+        "heading": "Separate the order from its delivery state",
+        "paragraphs": [
+          "Name the authoritative order store and the destination. Record a stable order ID, the intended event ID, and visible pending, delivered or review states. An order can be valid while its external notification remains outstanding."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Protect the gap between saving and sending",
+        "paragraphs": [
+          "Microsoft describes the transactional outbox pattern as persisting the business update and outgoing event in one local transaction. A separate relay publishes pending events. It avoids the gap where an order commits but the next network call is never made. It does not guarantee every recipient processes the event just once."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Run three controlled failures",
+        "paragraphs": [
+          "Illustrative case: create order O-100 in a sandbox while the downstream test receiver is deliberately unavailable. Confirm the order and its pending event exist. Restore the receiver and confirm the event reaches it. Then simulate an interrupted acknowledgement so the same event may arrive again. The receiver should recognize the stable event ID instead of allocating another order."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Make unresolved work visible",
+        "paragraphs": [
+          "Ask for a staff view distinguishing events waiting to be sent from events needing manual correction. Record the oldest waiting event, how the relay recovers and who owns exceptions. If the destination is inconsistent, use reconciliation rather than marking the entire batch successful. The buyer should see one order, one intended downstream action and evidence of any unresolved handoff."
+        ],
+        "points": []
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is an outbox necessary for every notification?",
+        "answer": "Not necessarily. Evaluate the impact of a missing message and choose reliability appropriate to the workflow."
+      },
+      {
+        "question": "Does an outbox guarantee no duplicates?",
+        "answer": "No. Consumers need a way to recognize repeated events, and ambiguous outcomes still need review."
+      }
+    ],
+    "links": [
+      {
+        "label": "Microsoft: Transactional outbox pattern",
+        "href": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos"
+      },
+      {
+        "label": "Related guide: API rate limit testing",
+        "href": "https://www.apexaailabs.com/blog/api-integration-rate-limit-acceptance-test"
+      },
+      {
+        "label": "Apexa AI Labs: Data pipelines and integrations",
+        "href": "https://www.apexaailabs.com/services/pipelines"
+      }
+    ]
+  },
+  {
+    "slug": "subscription-access-lifecycle-checklist",
+    "title": "Subscription Software: Align Billing and Customer Access",
+    "seoTitle": "Subscription Access Lifecycle Testing Checklist",
+    "description": "Test trial expiry, payment delays and cancellation against an explicit customer access policy before launching recurring billing.",
+    "category": "Custom software",
+    "keyword": "subscription access lifecycle testing",
+    "relatedKeywords": [
+      "SaaS recurring billing acceptance",
+      "subscription entitlement rules"
+    ],
+    "publishAt": "2026-12-25T05:45:00.000Z",
+    "cover": "/editorial/payment-webhook-reconciliation.webp",
+    "alt": "A payment event matched to one order with an exception lane for staff review.",
+    "summary": "A subscription portal should grant, restrict or end access according to a documented business policy and reliable billing evidence. Test the whole lifecycle, not only successful checkout.",
+    "intro": "A subscription customer can pay immediately, start a trial, experience a failed renewal or schedule cancellation. These are different events from whether an application should allow access to paid features. Establish that relationship before implementation.",
+    "sections": [
+      {
+        "heading": "Write an access policy before connecting billing",
+        "paragraphs": [
+          "Decide what a trial includes, when paid features start, what happens if renewal is delayed and when cancellation takes effect. Identify a staff owner who can resolve disputes. Put those rules into a small table with billing evidence, customer access and notification as separate columns."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Verify the provider’s exact statuses",
+        "paragraphs": [
+          "Stripe documents a subscription lifecycle with statuses such as trialing, incomplete and active; delayed payment methods and invoice-based collection can behave differently. Do not assume a single webhook or status always means money has arrived. Use the provider documentation and your collection configuration to determine supporting evidence."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Demonstrate five account transitions",
+        "paragraphs": [
+          "Illustrative sandbox account S-31 starts a trial with limited access. Test a new payment requiring further action, a completed renewal, a failed renewal according to the agreed grace policy, and an end-of-term cancellation. For each step, record which features can actually be opened. No money needs to move in a sandbox."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Reconcile when the systems disagree",
+        "paragraphs": [
+          "Show staff an account with a payment event that arrives after another event. The system should check current billing facts and apply the agreed policy, not blindly switch access based on the last event received. Ensure the customer can see the next appropriate step without exposing internal provider data. Review disputed access and exceptions before declaring the release ready."
+        ],
+        "points": []
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a billing status always prove payment?",
+        "answer": "No. It depends on payment method, collection mode and provider semantics."
+      },
+      {
+        "question": "Who decides the grace period?",
+        "answer": "The business must agree the policy and ensure it matches its customer terms. The integration implements it."
+      }
+    ],
+    "links": [
+      {
+        "label": "Stripe: How subscriptions work",
+        "href": "https://docs.stripe.com/billing/subscriptions/overview"
+      },
+      {
+        "label": "Related guide: Payment webhook reconciliation",
+        "href": "https://www.apexaailabs.com/blog/payment-webhook-reconciliation"
+      },
+      {
+        "label": "Apexa AI Labs: Custom software",
+        "href": "https://www.apexaailabs.com/services/software"
+      }
+    ]
+  },
+  {
+    "slug": "invoice-extraction-human-review-test",
+    "title": "AI Invoice Extraction: A Human Review Acceptance Test",
+    "seoTitle": "AI Invoice Extraction Accuracy and Review Checklist",
+    "description": "Evaluate extracted invoice fields with a labelled sample, document references, arithmetic checks and an exception queue before automating entry.",
+    "category": "AI automation",
+    "keyword": "AI invoice extraction review",
+    "relatedKeywords": [
+      "document extraction confidence checks",
+      "invoice OCR pilot"
+    ],
+    "publishAt": "2026-12-25T05:45:00.000Z",
+    "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+    "alt": "Spreadsheet records passing through field mapping and a CRM preview with exceptions separated.",
+    "summary": "Test invoice extraction field by field on known documents, including unclear scans and missing values. The system should show the original evidence and route uncertain or inconsistent records for human review rather than automatically entering unsupported amounts.",
+    "intro": "A tool that reads invoices can reduce repeated typing, but a plausible looking total is not necessarily the amount owed. A pilot should measure accuracy and the effort of checking exceptions rather than promise straight-through processing.",
+    "sections": [
+      {
+        "heading": "Freeze a sample with expected values",
+        "paragraphs": [
+          "Use fictional or authorized documents with known supplier, invoice number, date, currency, line amounts and total. Include a clear invoice, an unfamiliar layout, a poor scan and a missing field. Keep examples separate from training or tuning so the comparison remains meaningful."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Check both evidence and consistency",
+        "paragraphs": [
+          "Illustrative invoice: two lines of 100 and 50, with a separately stated fee of 10, should total 160. Compare each extracted field with the original page; deterministic arithmetic can identify a mismatch but cannot prove that the supplier or fee is legitimate. Mark unclear figures as unknown rather than guessing."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Route cases based on observed errors",
+        "paragraphs": [
+          "Microsoft’s document intelligence guidance describes confidence estimates and human review of important fields. Confidence is not a guarantee. Measure which incorrect fields would pass each candidate threshold on the frozen sample. A missing invoice number, wrong currency or impossible amount can warrant review independently of confidence."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Make the pilot report operational",
+        "paragraphs": [
+          "For each document, count required fields correct, wrong or absent, record review minutes and count rejected or corrected records. Keep the proposed entry separate from an approved accounting record. Test whether staff can find the relevant source area, correct an extraction and approve only the exact reviewed data. Extend the sample before generalizing the result."
+        ],
+        "points": []
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should a high-confidence amount be posted directly?",
+        "answer": "Only if the business has validated the policy on representative data and the required checks pass."
+      },
+      {
+        "question": "Is OCR accuracy the same as invoice correctness?",
+        "answer": "No. Reading text correctly is separate from identifying the relevant fields or verifying the business transaction."
+      }
+    ],
+    "links": [
+      {
+        "label": "Microsoft: Interpret document intelligence confidence",
+        "href": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence"
+      },
+      {
+        "label": "Related guide: AI workflow pilot cost",
+        "href": "https://www.apexaailabs.com/blog/ai-workflow-pilot-cost-scorecard"
+      },
+      {
+        "label": "Apexa AI Labs: Custom software",
+        "href": "https://www.apexaailabs.com/services/software"
+      }
+    ]
+  },
+  {
+    "slug": "crm-data-export-portability-checklist",
+    "title": "CRM Data Export: Test Whether Your Records Can Move",
+    "seoTitle": "CRM Data Export and Portability Checklist",
+    "description": "Ask for a sample export with stable IDs, linked records, attachments and documented date formats before accepting business software.",
+    "category": "Custom software",
+    "keyword": "CRM data export checklist",
+    "relatedKeywords": [
+      "business software data portability",
+      "CRM export acceptance test"
+    ],
+    "publishAt": "2026-12-25T05:45:00.000Z",
+    "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+    "alt": "Spreadsheet records passing through field mapping and a CRM preview with exceptions separated.",
+    "summary": "A usable CRM export should preserve the data your team needs to move or independently analyze, including identifiers and relationships. Inspect the exported result in a separate test tool rather than treating a download button as proof of portability.",
+    "intro": "A spreadsheet can contain all customer names but none of their linked enquiries, notes or status history. Before buying custom software, agree what data can be exported, who can request it and how another application can interpret it.",
+    "sections": [
+      {
+        "heading": "Define the exit deliverable",
+        "paragraphs": [
+          "List contacts, organizations, enquiries, activity and attachment references; state which records are in scope. For each data type, document the field meanings, identifiers, date or time format and where linked records appear. Clarify whether sensitive or archived records require a different approved process."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Exercise ordinary but awkward data",
+        "paragraphs": [
+          "Illustrative sample: two customers with the same name, one customer linked to three enquiries, and a note containing a comma and a line break. Include empty fields and non-English characters. RFC 4180 describes a common CSV format, including quoting fields containing special separators. Request declared encoding and test the exact files in your planned destination."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Verify relationships separately",
+        "paragraphs": [
+          "Export fictional customer and enquiry rows into an isolated workspace with no customer data. Confirm the foreign identifiers still point to the right customer and no enquiries were dropped or duplicated. For attachment references, agree whether actual files are included, and check a permitted sample document can be resolved rather than merely seeing its filename."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Measure work needed to reuse the export",
+        "paragraphs": [
+          "Count each record type before and after, spot-check field values, record rejected rows and identify manual conversions. Restrict export permissions and agree a secure handover method. Require a short data dictionary and a repeatable export process; a full database restore is a different continuity requirement."
+        ],
+        "points": []
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a CSV export make a CRM portable?",
+        "answer": "Only if it preserves the needed fields, relationships and compatible formats; attachments may need separate handling."
+      },
+      {
+        "question": "Is a database backup the same as a data export?",
+        "answer": "No. Backups restore a system; a structured export lets another tool interpret data."
+      }
+    ],
+    "links": [
+      {
+        "label": "RFC Editor: Common CSV format",
+        "href": "https://www.rfc-editor.org/rfc/rfc4180"
+      },
+      {
+        "label": "Related guide: Spreadsheet to CRM migration",
+        "href": "https://www.apexaailabs.com/blog/spreadsheet-to-crm-migration-rehearsal"
+      },
+      {
+        "label": "Apexa AI Labs: Custom software",
+        "href": "https://www.apexaailabs.com/services/software"
+      }
+    ]
+  }
 ];
+
