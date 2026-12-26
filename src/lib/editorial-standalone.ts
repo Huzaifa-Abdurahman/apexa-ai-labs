@@ -1180,3 +1180,369 @@ export const standaloneEditorialPosts: EditorialPost[] = [
   }
 ];
 
+
+// December 26 editorial release.
+standaloneEditorialPosts.push(
+{
+  "slug": "crm-duplicate-merge-acceptance-test",
+  "title": "CRM Duplicate Records: How to Test a Safe Merge",
+  "seoTitle": "CRM Duplicate Merge: A Business Acceptance Test",
+  "description": "Test duplicate warnings, field conflicts and linked records before giving staff permission to merge customer records.",
+  "category": "Custom software",
+  "keyword": "CRM duplicate record merge",
+  "relatedKeywords": [
+    "CRM data deduplication",
+    "customer record merge test"
+  ],
+  "publishAt": "2026-12-26T05:00:00.000Z",
+  "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+  "alt": "Spreadsheet records passing through field mapping and a CRM preview with exceptions separated.",
+  "summary": "A safe CRM merge should show why two records might match, let an authorised employee choose the surviving record and preserve its permitted history. Never merge on a name alone; use uncertain matches as review candidates.",
+  "intro": "Duplicate contacts create more than untidy lists. They can split an active enquiry from its owner, lead staff to contact a customer twice or replace a current phone number with an outdated one. Test the effects of a merge on the downstream work, not just whether the duplicate disappears.",
+  "sections": [
+    {
+      "heading": "Make a small set of difficult matches",
+      "paragraphs": [
+        "Use fictional records: two identical email addresses with different spelling in the names; two people with the same name and different companies; and a shared office phone number used by several contacts. Specify which pair is genuinely duplicate and which should remain separate.",
+        "Ask the vendor to explain which fields contribute to a candidate match and whether staff can decline a suggestion. Microsoft’s Dataverse documentation illustrates a merge dialogue where a user selects a primary record and chooses values from conflicting fields. Your own CRM may use a different workflow."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Protect the surviving record and linked history",
+      "paragraphs": [
+        "For the duplicate pair, attach a fictional enquiry to each record, add a note to one and set different assigned owners. Run a merge in a test workspace. Confirm that the resulting contact has the intended fields and that both enquiries still point to the correct survivor, with no silent ownership reassignment.",
+        "Agree what should happen to the source identifier, inactive row and follow-up tasks. Check any customer-facing or integration reference that may still use the old identifier."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check what happens when someone changes their mind",
+      "paragraphs": [
+        "If a merge is hard to reverse, require a preview that makes conflicts and affected records visible before an authorised employee confirms it. If the system offers an undo, test that exact feature with sample data; do not assume that restoring a full backup is a practical reversal for one customer record. Record which role can approve a merge and where the reason is visible."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Use a measurable acceptance rule",
+      "paragraphs": [
+        "In this illustrative set, the known duplicate must merge into one survivor; the same-name and shared-phone pairs must remain separate unless manually confirmed. Compare counts of notes, enquiries and follow-ups before and after. A dashboard that contains fewer contacts is not sufficient evidence if a live enquiry has disappeared. Ask your software partner to demonstrate the merge and the declined-match cases side by side."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should a CRM merge contacts with the same name automatically?",
+      "answer": "No. A shared name is not enough evidence of identity. Treat ambiguous matches as candidates for human review."
+    },
+    {
+      "question": "What should a merge test include?",
+      "answer": "Conflicting fields, surviving identity, linked work, permissions and the resulting history."
+    }
+  ],
+  "links": [
+    {
+      "label": "Microsoft Learn: Merge duplicate records",
+      "href": "https://learn.microsoft.com/en-us/powerapps/user/merge-duplicate-records"
+    },
+    {
+      "label": "Related guide: CRM export and portability",
+      "href": "https://www.apexaailabs.com/blog/crm-data-export-portability-checklist"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "multi-step-quote-form-save-resume-test",
+  "title": "Multi-Step Quote Forms: Save-and-Resume Tests for a Business Website",
+  "seoTitle": "Multi-Step Quote Form Save-and-Resume Checklist",
+  "description": "Make long quote requests easier to complete by testing progress, saved drafts, changed answers and exactly one final submission.",
+  "category": "Web development",
+  "keyword": "multi-step quote form",
+  "relatedKeywords": [
+    "save and resume form",
+    "long enquiry form testing"
+  ],
+  "publishAt": "2026-12-26T05:00:00.000Z",
+  "cover": "/editorial/website-launch-checklist-rollback-plan.webp",
+  "alt": "Three website launch stages connected in order: preview, live check and restore.",
+  "summary": "Use a multi-step quote form when collecting several genuinely necessary details, not as a default for a short enquiry. Show progress and preserve answers when users return to an earlier step. Test whether an unfinished draft becomes a submitted enquiry only after explicit confirmation.",
+  "intro": "A customer may need to check a property measurement or locate a document before requesting a quotation. A long form that loses answers creates avoidable work. A draft that immediately enters the sales queue creates the opposite problem: staff begin treating incomplete information as a genuine request.",
+  "sections": [
+    {
+      "heading": "Separate steps by decisions, not by screens",
+      "paragraphs": [
+        "Start with the fields the business needs to assess the enquiry. Group the questions into logical steps such as service details, timing and contact preferences. Make optional fields clear and avoid requesting details solely because a form builder makes them easy to add. W3C’s guidance on multi-page forms recommends logical stages and visible progress for a known sequence.",
+        "If the form branches when a user selects a different service, check that hidden or no-longer-relevant questions are not treated as required. Show how the person can review previous answers."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Verify the draft boundary",
+      "paragraphs": [
+        "Illustrative case: a visitor enters service details on a phone, leaves before adding a contact preference and later returns from an approved draft link or signed-in account. The earlier answers should be available only to the intended person, according to the chosen storage design. Confirm the form does not silently create a confirmed booking or a final quote.",
+        "If the form stores drafts on the server, document who can access them, how long they are retained and the expiry behaviour. Users should know if closing a tab or switching devices means the draft cannot be resumed."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test changed answers and failure paths",
+      "paragraphs": [
+        "Complete step two, go back and change the service, then return to the review step. Check that dependent values are still valid. Disconnect the network at the final step in a controlled test and check that the user receives a clear status, rather than a success message if nothing was stored."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check the staff-side result",
+      "paragraphs": [
+        "Submit the fictional form once using keyboard navigation and repeat using a mobile browser. In a separate test, double-click the submission control or retry after an uncertain connection. The intended result is one final enquiry linked to the correct draft, with a meaningful reference number. Verify that staff can distinguish incomplete drafts from submitted leads. Record the expected result and actual record count."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "When does a multi-step quote form make sense?",
+      "answer": "When the information needed for a useful quote is lengthy or conditional; a few fields can be clearer on one page."
+    },
+    {
+      "question": "Does save-and-resume mean a booking exists?",
+      "answer": "No. A draft is unfinished unless the system separately records a confirmed submission or booking."
+    }
+  ],
+  "links": [
+    {
+      "label": "W3C WAI: Multi-page forms",
+      "href": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+    },
+    {
+      "label": "Related guide: Website enquiry delivery test",
+      "href": "https://www.apexaailabs.com/blog/website-enquiry-delivery-test"
+    },
+    {
+      "label": "Apexa AI Labs: Web development",
+      "href": "https://www.apexaailabs.com/services/web"
+    }
+  ]
+},
+{
+  "slug": "business-software-audit-trail-checklist",
+  "title": "Business Software Audit Trails: What Managers Should Be Able to Reconstruct",
+  "seoTitle": "Business Software Audit Trail Checklist",
+  "description": "Define a record-change history that lets authorised managers reconstruct important changes without putting confidential payloads into logs.",
+  "category": "Custom software",
+  "keyword": "business software audit trail",
+  "relatedKeywords": [
+    "change history acceptance test",
+    "audit log requirements"
+  ],
+  "publishAt": "2026-12-26T05:00:00.000Z",
+  "cover": "/editorial/automation-handover-runbook.webp",
+  "alt": "A workflow handover folder with owner, stop, resume and recovery markers.",
+  "summary": "A business audit trail should identify who performed an important action, when it happened, what record it affected and the result, while avoiding unnecessary confidential content. Decide which events matter before choosing the logging implementation.",
+  "intro": "A manager may need to investigate why an order discount was changed or why a supplier record was edited. A generic server error log will usually not answer that operational question. Separate business change evidence from infrastructure diagnostics and security event logging.",
+  "sections": [
+    {
+      "heading": "Choose the events from real responsibilities",
+      "paragraphs": [
+        "Write down a few activities for which accountability is important: changing a supplier bank reference, altering an approved purchase amount, assigning an order to another branch or cancelling an existing contract request. Give each a stable record identifier, a non-secret actor identifier, time and action result. For especially sensitive fields, capture only the necessary change indicator or a suitably restricted reference rather than the full old and new values.",
+        "OWASP’s logging guidance distinguishes transaction and audit records from security event records. These are not interchangeable: a failed sign-in is useful for security monitoring, while a committed order change is a business event."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test changes and rejected attempts separately",
+      "paragraphs": [
+        "Illustrative case: an authorised supervisor changes fictional order Q-104 from pending to approved at 09:00. A different employee attempts to alter the same approval but is denied. Ask the system to show the committed approval history, and the rejected attempt in the appropriate restricted event view. A rejected change should not appear in the history as if it succeeded."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Verify the history is usable without leaking details",
+      "paragraphs": [
+        "Give a permitted manager the record reference rather than a person’s complete profile. Ask them to reconstruct the sequence and report the actor, time and outcome. Check that another ordinary user cannot see the restricted history. Do not log passwords, session credentials, raw tokens or full customer documents; set access and retention to the business purpose."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Make evidence loss part of the acceptance test",
+      "paragraphs": [
+        "Discuss what happens when an event cannot be recorded. For important business actions, agree whether the application should stop the change, use a durable pending record or raise an alert for reconciliation. Exercise the selected behaviour with a controlled failure in a test environment, and verify that staff can locate and resolve any incomplete event. Logging is valuable only when its limitations and evidence are clear."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should each application log also be a business audit entry?",
+      "answer": "No. Diagnostic and security events serve different readers and purposes. Define distinct access and retention."
+    },
+    {
+      "question": "Does an audit trail prove compliance by itself?",
+      "answer": "No. It supplies evidence about selected events; actual compliance depends on requirements, controls, retention and review."
+    }
+  ],
+  "links": [
+    {
+      "label": "OWASP: Logging Cheat Sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    },
+    {
+      "label": "Related guide: Custom software access control",
+      "href": "https://www.apexaailabs.com/blog/custom-software-access-control-checklist"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "inventory-reservation-concurrency-test",
+  "title": "Inventory Reservation Software: Testing the Last Available Unit",
+  "seoTitle": "Inventory Reservation and Overselling Acceptance Test",
+  "description": "Check concurrent purchases, expiry and cancellation against a stock ledger before releasing inventory software to customers.",
+  "category": "Custom software",
+  "keyword": "inventory reservation software",
+  "relatedKeywords": [
+    "prevent overselling inventory",
+    "concurrent stock reservation test"
+  ],
+  "publishAt": "2026-12-26T05:00:00.000Z",
+  "cover": "/editorial/payment-webhook-reconciliation.webp",
+  "alt": "A payment event matched to one order with an exception lane for staff review.",
+  "summary": "To prevent overselling, inventory software needs an authoritative available-stock calculation and a reservation operation that cannot allocate the same unit twice. Test simultaneous requests, the release of expired holds and the relationship between a successful payment and its associated stock reservation.",
+  "intro": "An online catalogue may say one item remains while another employee is preparing an order for that item. If both processes rely on a cached count, both can proceed before either sees the other. The stock decision belongs in the authoritative inventory operation, not solely in the customer-facing page.",
+  "sections": [
+    {
+      "heading": "Establish what the stock figures mean",
+      "paragraphs": [
+        "Record physical on-hand units, committed orders and active holds separately. Agree when a unit moves between these categories and whether stock is shared by physical location. Choose how to handle a sale made by a staff member if the customer-facing channel has an existing hold.",
+        "The database or inventory service should enforce the agreed rule at the point of allocation. PostgreSQL’s transaction documentation explains how a database can detect conflicting concurrent work at serializable isolation. That is one implementation option; the acceptance result is more important than prescribing a specific database."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test a competition for the last unit",
+      "paragraphs": [
+        "Illustrative test: set a fictional product to one unit available. Start two checkout sessions at roughly the same time, with distinct test customers and no real transactions. Exactly one should receive a valid reservation, unless your business explicitly supports backorders. The other should see a truthful unavailable or waitlist response. Verify the final stock and order records, not just two screen responses."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Release a hold safely",
+      "paragraphs": [
+        "Set a short expiry for an isolated test. Allow the first hold to expire and confirm availability returns exactly once. Repeat with a cancelled order. Test a late payment acknowledgement after the hold has expired and agree whether staff review, a new allocation, or a refund process applies. The system must not promise stock it no longer controls."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Verify retries and daily reconciliation",
+      "paragraphs": [
+        "Repeat a submitted request after a simulated network failure; check that the same request cannot consume another unit. Then compare the opening available stock, test reservations, confirmed orders, released holds and closing amount. Require a visible exception if the numbers do not reconcile. Document expected stock states and show results in a demonstration before buying a wider commerce integration."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does showing live stock on a product page prevent overselling?",
+      "answer": "Not alone. Allocation still needs an authoritative operation that handles concurrent requests."
+    },
+    {
+      "question": "Does an expired hold have to become a confirmed order if payment is delayed?",
+      "answer": "No. The business needs a documented late-payment policy and a safe exceptional path without promising unavailable stock."
+    }
+  ],
+  "links": [
+    {
+      "label": "PostgreSQL: Transaction isolation",
+      "href": "https://www.postgresql.org/docs/current/sql-set-transaction.html"
+    },
+    {
+      "label": "Related guide: Payment webhook reconciliation",
+      "href": "https://www.apexaailabs.com/blog/payment-webhook-reconciliation"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "ai-knowledge-base-document-freshness-test",
+  "title": "AI Knowledge Base Freshness: Test Changed and Withdrawn Policies",
+  "seoTitle": "AI Knowledge Base Document Freshness Test",
+  "description": "Test how an AI document assistant handles replaced policies, withdrawn content, update delays and source versions before staff rely on it.",
+  "category": "AI agents",
+  "keyword": "AI knowledge base document freshness",
+  "relatedKeywords": [
+    "RAG document updates",
+    "AI assistant stale policy test"
+  ],
+  "publishAt": "2026-12-26T05:00:00.000Z",
+  "cover": "/editorial/ai-agent-vendor-demo-scorecard.webp",
+  "alt": "Three case cards and an evidence checklist for an AI agent demonstration.",
+  "summary": "Verify that an AI document assistant can cite the newest approved source and stop retrieving withdrawn material within an agreed update window. Version documents, test replacements and deletions separately, and tell staff when the current source is unavailable.",
+  "intro": "A document assistant can initially answer every pilot question correctly and still become unreliable after an ordinary policy change. Uploading a revised file is only one step. The index, extracted text, cached answers and links need to reflect the current approved version.",
+  "sections": [
+    {
+      "heading": "Agree which source wins",
+      "paragraphs": [
+        "Start with a named policy owner and version identifier. Define an approval state, effective date and retirement rule for each document. Choose what the assistant should do if a later draft and an older approved file coexist: it should use the current approved source, not simply choose the most recently uploaded file."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Run a changed-document test",
+      "paragraphs": [
+        "Illustrative case: fictional policy P-07 version 1 says staff can request equipment borrowing for seven days; approved version 2 changes it to five days. Query before the change and record the cited version. Publish the approved replacement in a test knowledge base; run the same question after the agreed update window. Check both the text and provenance, including version, source link and effective status. Do not use actual staff policies in an initial vendor demonstration."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Run a withdrawn-document test separately",
+      "paragraphs": [
+        "Withdraw the fictional policy without replacing it. Check that an identical question no longer returns the withdrawn rule as authoritative. Depending on your architecture, removal can require explicit deletion of the indexed passages and invalidation of cached responses. Microsoft’s Azure AI Search guidance describes configured change and deletion detection and highlights the risk of orphaned records. Your vendor should establish the equivalent behaviour on the chosen platform.",
+        "Also try a paraphrase and a question that requests the old wording. A current-policy answer should not simply recycle an earlier cached response. If document history is intentionally retained, ensure callers can access it only through an explicitly appropriate historical query."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Measure freshness without guessing",
+      "paragraphs": [
+        "Record when approval occurred, when retrieval changed and when the assistant first supplied the new cited answer. Agree an acceptable window for each knowledge source according to operational need. If a policy cannot be located, direct the user to a human owner or authorised source rather than offer an unsupported answer. Preserve the old and new test results so staff know the policy refresh process works."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does uploading a replacement PDF immediately fix RAG answers?",
+      "answer": "Not necessarily. Indexing, caching and source version selection may each need to update."
+    },
+    {
+      "question": "How can a knowledge base test prove deletion?",
+      "answer": "Withdraw an isolated test document and verify retrieval and answers after the agreed update window, including paraphrased questions."
+    }
+  ],
+  "links": [
+    {
+      "label": "Microsoft Learn: Detect changed and deleted source documents",
+      "href": "https://learn.microsoft.com/en-us/azure/search/search-howto-index-changed-deleted-blobs"
+    },
+    {
+      "label": "Related guide: Private document assistant pilot",
+      "href": "https://www.apexaailabs.com/blog/private-document-assistant-pilot"
+    },
+    {
+      "label": "Apexa AI Labs: Automation services",
+      "href": "https://www.apexaailabs.com/services/automations"
+    }
+  ]
+}
+);
