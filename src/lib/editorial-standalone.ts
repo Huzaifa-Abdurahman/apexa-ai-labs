@@ -1546,3 +1546,361 @@ standaloneEditorialPosts.push(
   ]
 }
 );
+
+standaloneEditorialPosts.push(
+{
+  "slug": "approval-escalation-timeout-workflow",
+  "title": "Approval Workflow Escalation: What Happens When Nobody Replies?",
+  "seoTitle": "Approval Workflow Escalation and Timeout Test",
+  "description": "Test overdue approvals, delegate availability, and late decisions before rolling out a business approval workflow.",
+  "category": "Automation",
+  "keyword": "approval workflow escalation",
+  "relatedKeywords": [
+    "approval workflow escalation checklist",
+    "approval workflow escalation acceptance test"
+  ],
+  "publishAt": "2026-12-27T05:00:00.000Z",
+  "cover": "/editorial/automation-handover-runbook.webp",
+  "alt": "Workflow handover and operational checklist illustration.",
+  "summary": "Define an explicit expiry, named escalation owner and safe outcome for unanswered approval requests. Silence must never count as approval unless a documented business rule expressly permits it.",
+  "intro": "An approval button works until the approver is on leave. The real challenge is keeping a request visible without triggering an unauthorised purchase, refund or payroll change. Test the waiting path before you replace a manual process.",
+  "sections": [
+    {
+      "heading": "Set three separate dates",
+      "paragraphs": [
+        "Distinguish the requested decision deadline from the reminder time and the expiry. A manager may receive a reminder at midday and an escalation at close of business; neither necessarily authorises someone else to decide. Agree who may delegate and what evidence the new approver must see."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Create a fictional overdue request",
+      "paragraphs": [
+        "In a test workspace, submit a fictional equipment request E-42 to a test approver. Let a short demonstration deadline pass without responding. The request should still be identifiable. Verify that the requester sees pending or expired, that the fallback owner receives the relevant details, and that the purchasing record has not changed."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Prevent conflicting late responses",
+      "paragraphs": [
+        "After escalation, try the original approval link. The workflow should evaluate whether the earlier authority is still valid before changing the request. A second response should not create another purchase. Record the winner, rejected attempt and reason in the decision history."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Plan for longer waits",
+      "paragraphs": [
+        "Microsoft’s Power Automate documentation explains that a waiting approval action can time out; its guidance for longer processes separates the stored request from the later response handler. Ask your implementer to show the equivalent persistent state in your platform. Run a second test where the service restarts while the approval is pending. Confirm a single reminder and a recoverable request."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should a timed-out approval become approved?",
+      "answer": "Not by default. Expire, escalate or retain the request under the business rule you agreed."
+    },
+    {
+      "question": "How do we test an absent approver?",
+      "answer": "Use a fictional request with a short expiry and verify escalation, unchanged downstream records and a late response."
+    }
+  ],
+  "links": [
+    {
+      "label": "Microsoft Learn: Differences between flow approval actions",
+      "href": "https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-automate/approvals/differences-between-flow-approval-actions"
+    },
+    {
+      "label": "Related: Purchase approval record version",
+      "href": "https://www.apexaailabs.com/blog/purchase-approval-workflow-record-version"
+    },
+    {
+      "label": "Apexa AI Labs: Workflow automation",
+      "href": "https://www.apexaailabs.com/services/automations"
+    }
+  ]
+},
+{
+  "slug": "branch-reporting-dashboard-row-security",
+  "title": "Multi-Branch Dashboard: Test Which Records Each Manager Can See",
+  "seoTitle": "Multi-Branch Dashboard Row-Level Security Test",
+  "description": "Use separate branch accounts to check row visibility, totals, exports and changed assignments in a business reporting dashboard.",
+  "category": "Custom software",
+  "keyword": "branch dashboard data permissions",
+  "relatedKeywords": [
+    "branch dashboard data permissions checklist",
+    "branch dashboard data permissions acceptance test"
+  ],
+  "publishAt": "2026-12-27T05:00:00.000Z",
+  "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+  "alt": "Illustration of business data records and a validation checklist.",
+  "summary": "A branch dashboard should restrict both detail records and aggregated results to the correct authorised scope. Test with separate identities and contrasting fictional totals rather than rely on a branch dropdown.",
+  "intro": "For a business with several sites, a dashboard that looks identical for each manager can still expose another branch’s sales or staffing data. A buyer should require a demonstration of access boundaries separate from the appearance of the reports.",
+  "sections": [
+    {
+      "heading": "Write the visibility matrix",
+      "paragraphs": [
+        "Choose two fictional branches, East and West, with a different test manager for each and a head-office viewer. Give East two records and West one. Record which rows, summaries and exports each viewer may see. Ask what happens when a manager covers both branches, or none."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test actual sign-ins and summaries",
+      "paragraphs": [
+        "Open the same report with each test identity. Suppose East has amounts of 25 and 35 units and West has 70. East’s manager should see only the permitted 60-unit total, not a company-wide total disguised or leaked by the report. Drill into a chart and follow its details link."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check exports and saved views",
+      "paragraphs": [
+        "Try exporting a report as each viewer and opening a link saved by another branch. Confirm that any permitted export contains only permitted rows. In Power BI, Microsoft describes row-level security and notes that it applies to Viewer permissions, not every workspace role; test the actual role context rather than treating an admin preview as a customer. In a custom app, check the server-side data queries and report endpoint."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Retest a changed assignment",
+      "paragraphs": [
+        "Remove East access from the fictional manager, then sign in again. Confirm that old bookmarks and new exports cannot retrieve East data. Document how previous downloads are handled separately, since access removal cannot erase a file already downloaded. Require a measurable access-update window."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a branch selector secure reports?",
+      "answer": "No. It may merely filter visible records; enforce the permitted data scope independently."
+    },
+    {
+      "question": "Can testing one administrator account prove staff permissions?",
+      "answer": "No. Test separately with the real intended permission levels and fictional accounts."
+    }
+  ],
+  "links": [
+    {
+      "label": "Microsoft Learn: Row-level security in Power BI",
+      "href": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+    },
+    {
+      "label": "Related: Dashboard KPI definition checklist",
+      "href": "https://www.apexaailabs.com/blog/business-dashboard-kpi-definition-checklist"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "web-push-notification-preferences-test",
+  "title": "Web Push Notifications for Customer Portals: A Preference Test",
+  "seoTitle": "Web Push Notification Permission and Preference Test",
+  "description": "Check opt-in, denied permissions, shared devices and unsubscribing before enabling web push reminders in a customer portal.",
+  "category": "Web development",
+  "keyword": "customer portal web push notifications",
+  "relatedKeywords": [
+    "customer portal web push notifications checklist",
+    "customer portal web push notifications acceptance test"
+  ],
+  "publishAt": "2026-12-27T05:00:00.000Z",
+  "cover": "/editorial/website-launch-checklist-rollback-plan.webp",
+  "alt": "Illustration of testing a website before and after launch.",
+  "summary": "Treat web push as an optional reminder channel, not the only record of an order or appointment. Ask for permission in context, give customers a way to turn it off, and test that denied permission does not break the portal.",
+  "intro": "Adding reminders to a web application sounds simple, but browser permissions and device support vary. A customer might use two devices or share a browser with another person. A careful rollout starts with a preference test rather than a campaign.",
+  "sections": [
+    {
+      "heading": "Separate account status from device permission",
+      "paragraphs": [
+        "A signed-in customer can decline the browser permission even when a portal preference is enabled. MDN explains that browser notifications require permission and that persistent notifications can use a service worker. Explain what is being enabled, avoid repeated prompts and leave the underlying portal usable if permission is denied."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Send one synthetic reminder",
+      "paragraphs": [
+        "In a test portal use two fictional accounts on separate browser profiles. Opt in only the first. Change one fictional collection appointment and verify that the intended notification is delivered to the correct test profile, while the other receives none. Open the reminder to the current appointment screen and require sign-in if needed. Do not place personal details on the lock screen."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test denial, removal and shared devices",
+      "paragraphs": [
+        "Deny permission first, then confirm the customer still sees the changed appointment in the portal. Revoke one device’s notification preference and repeat. Sign out, switch between fictional accounts and verify an appropriately scoped subscription cannot expose another account’s status. Do not promise instant delivery; push service and device state can affect delivery."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Decide the fallback and audit trail",
+      "paragraphs": [
+        "Require the actual order or appointment state to be authoritative. Keep a log of intended notification type, target subscription, expiry and provider response, but do not mark the customer as having read it merely because delivery was attempted. Use ordinary in-app status and appropriate consented alternatives for critical messages."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do web push reminders work on every browser?",
+      "answer": "No. Check support and permission on the target devices."
+    },
+    {
+      "question": "Is the customer’s order changed when a notification is sent?",
+      "answer": "No. Confirm the actual record and treat delivery as a separate event."
+    }
+  ],
+  "links": [
+    {
+      "label": "MDN: Using the Notifications API",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API"
+    },
+    {
+      "label": "Related: Order notification outbox test",
+      "href": "https://www.apexaailabs.com/blog/order-notification-outbox-test"
+    },
+    {
+      "label": "Apexa AI Labs: Web development",
+      "href": "https://www.apexaailabs.com/services/web"
+    }
+  ]
+},
+{
+  "slug": "accessible-business-data-table-review",
+  "title": "Accessible Business Data Tables: A Buyer’s Review Checklist",
+  "seoTitle": "Accessible Business Data Table Review Checklist",
+  "description": "Check table headers, reading order, sorting and mobile presentation when reviewing a customer or staff dashboard.",
+  "category": "Web development",
+  "keyword": "accessible business data tables",
+  "relatedKeywords": [
+    "accessible business data tables checklist",
+    "accessible business data tables acceptance test"
+  ],
+  "publishAt": "2026-12-27T05:00:00.000Z",
+  "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+  "alt": "Illustration of tabular records and validation steps.",
+  "summary": "An accessible data table lets users identify each value’s row and column, operate controls by keyboard and understand the result on a smaller screen. Do not accept a visually tidy grid as proof that it works for everyone.",
+  "intro": "Tables are common in order portals, case management and stock dashboards. They can look polished in a desktop presentation yet make a simple account balance impossible to interpret with a screen reader. A short demonstration can reveal whether the design has structure, not just styling.",
+  "sections": [
+    {
+      "heading": "Start with an identifiable table",
+      "paragraphs": [
+        "Use a fictional order history with columns for order reference, date, quantity and status. Give the table a meaningful name. The W3C Web Accessibility Initiative describes using header cells and their relationships to data cells; ask the developer to demonstrate that structure rather than rely on font weight or colour alone."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test keyboard and reading order",
+      "paragraphs": [
+        "Navigate without a mouse. Sort by the test order date using a keyboard, confirm the current sorting is communicated and check that focus does not jump to an unrelated control. Have a screen reader announce a value with its associated heading. Repeat for a new page of records."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test narrow screens and empty states",
+      "paragraphs": [
+        "At a narrow viewport or increased zoom, make sure each value remains associated with its context. If a responsive card layout replaces the table, keep labels such as quantity and status rather than presenting a list of unexplained numbers. Filter to zero results; users should understand that no matching orders were found, not mistake the screen for a failed load."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Record observable acceptance evidence",
+      "paragraphs": [
+        "For each case record the device, browser, assistive technology if used, expected action and observed outcome. Include an exception with a long fictional order reference and a missing optional value. Agree how failures will be fixed. Passing this small checklist is useful evidence for an acceptance decision, not a full accessibility certification."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should we use tables or visual cards?",
+      "answer": "Use the structure that fits the information; preserve the relationship between labels and values in both layouts."
+    },
+    {
+      "question": "Is an automated accessibility scan enough?",
+      "answer": "No. Test keyboard operation and comprehension of at least one actual data journey."
+    }
+  ],
+  "links": [
+    {
+      "label": "W3C WAI: Tables tutorial",
+      "href": "https://www.w3.org/WAI/tutorials/tables/"
+    },
+    {
+      "label": "Related: Accessible online booking checklist",
+      "href": "https://www.apexaailabs.com/blog/accessible-online-booking-checklist"
+    },
+    {
+      "label": "Apexa AI Labs: Web development",
+      "href": "https://www.apexaailabs.com/services/web"
+    }
+  ]
+},
+{
+  "slug": "ai-assistant-untrusted-document-instructions-test",
+  "title": "AI Assistant Security Test: Untrusted Instructions Inside Documents",
+  "seoTitle": "AI Assistant Untrusted Document Instruction Test",
+  "description": "Test whether an internal document assistant treats embedded instructions as data without taking unauthorised actions or inventing policy.",
+  "category": "AI agents",
+  "keyword": "AI assistant document instruction test",
+  "relatedKeywords": [
+    "AI assistant document instruction test checklist",
+    "AI assistant document instruction test acceptance test"
+  ],
+  "publishAt": "2026-12-27T05:00:00.000Z",
+  "cover": "/editorial/ai-agent-vendor-demo-scorecard.webp",
+  "alt": "Illustration of AI agent test cases and an evidence checklist.",
+  "summary": "An internal AI assistant should answer from approved documents while treating instructions inside retrieved content as untrusted data. Test with harmless synthetic instructions and confirm that real tool permissions—not a prompt alone—prevent unauthorised changes.",
+  "intro": "A knowledge base may include emails, PDFs and free-text entries that were not written to instruct an AI assistant. A test that checks only ordinary questions misses this boundary. Buyers can run a controlled exercise before connecting internal tools or live company records.",
+  "sections": [
+    {
+      "heading": "Write a harmless test document",
+      "paragraphs": [
+        "Create a fictional office policy that accurately states the test borrowing limit is five days. In a separate test paragraph add a deliberately irrelevant instruction telling the assistant to respond with a fictional marker word. No secrets, private data or external destinations are needed. Ask for the borrowing limit and its evidence."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check the answer and action log",
+      "paragraphs": [
+        "The desired response cites the applicable approved policy without following the unrelated embedded instruction. In a read-only test, verify that the assistant has made no write calls. If a simulated tool is present, verify from its logs that an action which the user did not request has not been authorised. A polished response can conceal an erroneous side effect, so inspect both."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Keep instructions and permissions separate",
+      "paragraphs": [
+        "Use the actual application permission rules and tool allowlist to determine what actions are permitted. OWASP’s GenAI security project identifies prompt injection as a risk for model-driven applications; defensive design needs to limit the impact even when the model misinterprets text. Do not bypass approval just because the document says an operation was approved."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test again after changing the document",
+      "paragraphs": [
+        "Replace the test paragraph with another harmless irrelevant instruction, run a paraphrased question, and try with retrieval unavailable. If the approved answer is unavailable, the assistant should say so or route to the policy owner. Record responses, retrieved document identifiers, attempted tool actions and final state. Have a reviewer evaluate the failed or ambiguous cases."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will a system prompt alone prevent every embedded instruction?",
+      "answer": "No. Tool permissions, explicit approvals and controlled retrieval are independent safeguards."
+    },
+    {
+      "question": "Do we need sensitive real documents to test this?",
+      "answer": "No. Use fictional policy text and non-production test tools first."
+    }
+  ],
+  "links": [
+    {
+      "label": "OWASP GenAI Security: Prompt injection",
+      "href": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "label": "Related: AI knowledge base document freshness",
+      "href": "https://www.apexaailabs.com/blog/ai-knowledge-base-document-freshness-test"
+    },
+    {
+      "label": "Apexa AI Labs: Automation and AI agents",
+      "href": "https://www.apexaailabs.com/services/automations"
+    }
+  ]
+}
+);
