@@ -1904,3 +1904,366 @@ standaloneEditorialPosts.push(
   ]
 }
 );
+
+standaloneEditorialPosts.push(
+{
+  "slug": "transactional-email-delivery-acceptance-test",
+  "title": "Transactional Email Delivery: Testing Password Resets and Booking Confirmations",
+  "seoTitle": "Transactional Email Delivery Acceptance Test",
+  "description": "Verify password resets and booking confirmations reach controlled inboxes, with delivery evidence, authentication checks and bounce handling.",
+  "category": "Integrations",
+  "keyword": "transactional email delivery testing",
+  "relatedKeywords": [
+    "transactional email verification",
+    "email bounce handling",
+    "SPF DKIM DMARC test"
+  ],
+  "publishAt": "2026-12-28T05:00:00.000Z",
+  "cover": "/editorial/website-launch-checklist-rollback-plan.webp",
+  "alt": "Illustration of preview, live verification and recovery stages.",
+  "summary": "Test a transactional email by completing the action that triggers it, checking the sending service’s event record and confirming actual reception in a controlled mailbox. A successful API response does not prove that a booking confirmation or reset link reached the customer.",
+  "intro": "A business application may send essential account or order messages, but the web page only tells you that a sending request was accepted. A buyer should insist on evidence beyond a green notification label, without testing on real customers.",
+  "sections": [
+    {
+      "heading": "Define the delivery path",
+      "paragraphs": [
+        "Choose one trigger such as a test booking. Record the event identifier, recipient, message template version and expected timing. Open a controlled mailbox, check that the subject and details match the booking, and follow the link to confirm that it resolves to the intended record. Repeat with a password reset using a disposable test account. Do not publish the reset token or full message body in test logs."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check sender identity",
+      "paragraphs": [
+        "Gmail’s published sender guidelines identify SPF or DKIM authentication as a baseline for email to personal Gmail accounts and require additional authentication for bulk senders. Inspect the received message’s authentication results and confirm the sender domain is authorised for your provider. Do not change DNS records during a test without reviewing other legitimate mail services."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Prove what failure looks like",
+      "paragraphs": [
+        "Use the provider’s supported bounce simulation or controlled test address. The application should distinguish provider acceptance, delivery and failure where the provider supplies those signals. Confirm that a hard bounce does not create an endless retry loop, and that a delayed message does not cause the underlying booking to be created twice."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Make the next step visible",
+      "paragraphs": [
+        "Give staff an exception list containing the booking reference, event time, status and permitted recovery action. A notification failure should not silently cancel a valid booking. Test a permitted resend after correcting a fictional address; ensure a new reset request invalidates or expires the old token according to the application’s security design. Record the difference between a resend and a new transaction."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a successful email API response mean the message was delivered?",
+      "answer": "No. Check the provider’s delivery events and a controlled receiving mailbox."
+    },
+    {
+      "question": "Does this guarantee inbox placement?",
+      "answer": "No. Recipient systems may apply their own filtering, so repeat controlled tests across relevant providers."
+    }
+  ],
+  "links": [
+    {
+      "label": "Gmail: Email sender guidelines",
+      "href": "https://support.google.com/mail/answer/81126"
+    },
+    {
+      "label": "Related: website launch checklist rollback plan",
+      "href": "https://www.apexaailabs.com/blog/website-launch-checklist-rollback-plan"
+    },
+    {
+      "label": "Apexa AI Labs: Integrations",
+      "href": "https://www.apexaailabs.com/services/web"
+    }
+  ]
+},
+{
+  "slug": "online-booking-time-zone-acceptance-test",
+  "title": "Online Booking Time Zones: Five Checks Before Launch",
+  "seoTitle": "Online Booking Time Zone Acceptance Test",
+  "description": "Test date boundaries, daylight saving, cross-region bookings and confirmations before releasing an international booking system.",
+  "category": "Custom software",
+  "keyword": "online booking time zone testing",
+  "relatedKeywords": [
+    "appointment scheduling time zones",
+    "daylight saving booking test",
+    "booking confirmation timezone"
+  ],
+  "publishAt": "2026-12-28T05:00:00.000Z",
+  "cover": "/editorial/website-launch-checklist-rollback-plan.webp",
+  "alt": "Illustration of preview, live verification and recovery stages.",
+  "summary": "A booking system must store the correct appointment instant, display the intended local time and prevent conflicting appointments. Test cross-region customers, midnight boundaries and seasonal clock changes with fictional reservations before connecting a live calendar.",
+  "intro": "A clinic or service company can accept a reservation from another country while its staff work in a fixed local timezone. A customer choosing nine o’clock should not have to guess whether the screen means their device time or the venue’s time.",
+  "sections": [
+    {
+      "heading": "Agree which clock owns the booking",
+      "paragraphs": [
+        "For on-site services, show the venue timezone by name alongside the appointment. For an online consultation, display the attendee and organiser times when necessary. Record a concrete expected instant and local representation for each fictional booking. The W3C time-zone working note draft explains why an offset alone is not enough for future recurring events."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test two locations",
+      "paragraphs": [
+        "Choose a fictional consultation at 10:00 London time on 15 January. In a test configured for the usual winter offsets, New York should show 05:00 and Islamabad 15:00. Validate against the application's current timezone data, rather than hard-coding these offsets for every date. Switch the test browser's timezone and ensure the booking reference still identifies the same slot."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Include difficult calendar boundaries",
+      "paragraphs": [
+        "Try a late-night appointment where the attendee’s date is the following day. Test the venue’s published transition dates if it observes daylight saving: a nonexistent local time should not create an appointment, and a repeated hour must be disambiguated. Verify recurring appointments retain the intended local schedule across a change rather than drifting an hour."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Compare records and customer communication",
+      "paragraphs": [
+        "Check availability before and after saving, the staff calendar, the customer’s confirmation and a calendar export if provided. Reschedule from one zone and cancel from another. Two customers choosing representations of the same slot should not both be confirmed for a single-capacity resource. Capture the expected and actual instant plus the timezone identifiers; no real booking is needed."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should bookings always be displayed in UTC?",
+      "answer": "No. UTC is useful for representing an instant, but users need clear, correctly converted local times."
+    },
+    {
+      "question": "What does a repeated clock hour mean for a reservation?",
+      "answer": "Two distinct instants can share a local clock reading. The application must distinguish them or avoid offering ambiguous slots."
+    }
+  ],
+  "links": [
+    {
+      "label": "W3C: Working with Time and Timezones (group note draft)",
+      "href": "https://www.w3.org/TR/timezone/"
+    },
+    {
+      "label": "Related: accessible online booking checklist",
+      "href": "https://www.apexaailabs.com/blog/accessible-online-booking-checklist"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "partial-refund-order-reconciliation-test",
+  "title": "Partial Refunds: How to Test Order and Payment Reconciliation",
+  "seoTitle": "Partial Refund Order Reconciliation Test",
+  "description": "Run a fictional order through partial refunds, pending outcomes and finance review before accepting a payment integration.",
+  "category": "Integrations",
+  "keyword": "partial refund reconciliation",
+  "relatedKeywords": [
+    "partial refund integration testing",
+    "refund status reconciliation",
+    "order balance refund"
+  ],
+  "publishAt": "2026-12-28T05:00:00.000Z",
+  "cover": "/editorial/payment-webhook-reconciliation.webp",
+  "alt": "Illustration of payment events and reconciliation checks.",
+  "summary": "Test partial refunds by comparing the original order amount, approved refund amounts, provider refund identifiers and confirmed final status. A customer refund request is not the same as a successfully completed refund.",
+  "intro": "A shop or appointment business may refund a deposit or one item without cancelling the entire sale. The application should keep the original payment history and show exactly which part remains settled.",
+  "sections": [
+    {
+      "heading": "Start with a fictional payment",
+      "paragraphs": [
+        "Set up a sandbox order with two line items worth £40 and £60, assuming no tax, discount or fees for this exercise. Create an approved £40 partial refund. The original £100 payment remains part of the history; the successful refunded amount becomes £40 and the gross retained amount £60. Keep provider fees and actual bank settlement separate from these illustrative gross figures."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Distinguish requested and completed",
+      "paragraphs": [
+        "Stripe’s refund documentation explains that refunds can be pending or fail, and multiple refunds against the same charge cannot exceed its original amount. Test a pending or failed result using supported provider sandbox tools. The screen should show the actual state and avoid telling the customer that a pending refund has been completed."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Check retries and concurrent requests",
+      "paragraphs": [
+        "Simulate a lost response after a refund request. Reconcile against the provider’s existing refund record before another request is issued, using documented idempotency where available. Try a second authorised £60 refund and an invalid request that exceeds the remaining refundable amount. Do not use live payment credentials or transfer real money to run these tests."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Give finance a reconciliation record",
+      "paragraphs": [
+        "Show the order and payment references, each provider refund ID, currency, approved amount, state, time and operator. A review should discover a failed refund, an unlinked provider refund, or an amount mismatch. Compare the provider sandbox record with the local store and export; test one late status event without overwriting the existing history."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a partial refund cancel a whole order?",
+      "answer": "Not necessarily. The order and refund records should track remaining items and amounts separately."
+    },
+    {
+      "question": "Is the gross remaining amount the bank deposit?",
+      "answer": "Not necessarily. Fees, adjustments and settlement timing may make the actual payout different."
+    }
+  ],
+  "links": [
+    {
+      "label": "Stripe: Refund and cancel payments",
+      "href": "https://docs.stripe.com/refunds"
+    },
+    {
+      "label": "Related: payment webhook reconciliation",
+      "href": "https://www.apexaailabs.com/blog/payment-webhook-reconciliation"
+    },
+    {
+      "label": "Apexa AI Labs: Integrations",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "csv-import-validation-rejected-rows-checklist",
+  "title": "CSV Import Validation: How to Handle Rejected Rows",
+  "seoTitle": "CSV Import Validation and Rejected Rows Checklist",
+  "description": "Test malformed and invalid CSV records, row-level feedback and safe retries for recurring business imports.",
+  "category": "Custom software",
+  "keyword": "CSV import validation",
+  "relatedKeywords": [
+    "CSV rejected rows",
+    "bulk import error handling",
+    "business software import test"
+  ],
+  "publishAt": "2026-12-28T05:00:00.000Z",
+  "cover": "/editorial/spreadsheet-to-crm-migration-rehearsal.webp",
+  "alt": "Illustration of a structured spreadsheet and migration checks.",
+  "summary": "A recurring CSV import should validate the entire file format and business rules, clearly identify rejected rows and allow a corrected retry without importing accepted records twice. Decide before release whether the operation is all-or-nothing or permits partial success.",
+  "intro": "Wholesale catalogues, stock adjustments and customer lists often arrive in ordinary spreadsheets. The challenge is not just loading the first clean example; the challenge is understanding what happened to each intended record when a supplier file contains a mistake.",
+  "sections": [
+    {
+      "heading": "Create a small fixture file",
+      "paragraphs": [
+        "Use eight fictional records with stable identifiers. Include a legitimate comma inside a quoted item description, a missing required identifier, an invalid amount and a duplicate identifier. RFC 4180 documents common CSV conventions, including quoted fields; it is informational rather than a guarantee that every spreadsheet export uses the same dialect. Agree supported encoding, delimiter and header names."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Separate parsing from business validation",
+      "paragraphs": [
+        "A row that parses may still violate required values or relationships. Distinguish unreadable content from a field-level rejection. Make sure an identifier like 00017 remains a string if leading zeros matter. Ask the operator to review an import preview with counts and reasons before committing records."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Define what partial success means",
+      "paragraphs": [
+        "In an illustrative six-row acceptance test, if four records are valid and two invalid, a partial-import workflow should report accepted four and rejected two, with the exact identifiers and corrective guidance. An all-or-nothing workflow should commit none and report why. Expected counts must match the agreed rule, not silently exclude records from the report."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Prove that correction and retry work",
+      "paragraphs": [
+        "Correct the rejected records in a new fixture, then retry the original file as well. Compare the actual record count and identifiers before and after. Check that repeated files cannot accidentally duplicate existing inventory movements or create new customers unless the workflow explicitly permits them. Record file reference, batch identifier and counts without copying unnecessary personal data."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should a CSV import accept every readable row?",
+      "answer": "No. It must also satisfy business validation, including identifiers, relationships and permitted values."
+    },
+    {
+      "question": "Should rejected rows be retried automatically?",
+      "answer": "Only when the agreed retry policy makes it safe. Invalid business data usually needs a correction first."
+    }
+  ],
+  "links": [
+    {
+      "label": "RFC Editor: Common CSV Format (RFC 4180)",
+      "href": "https://www.rfc-editor.org/rfc/rfc4180"
+    },
+    {
+      "label": "Related: spreadsheet to crm migration rehearsal",
+      "href": "https://www.apexaailabs.com/blog/spreadsheet-to-crm-migration-rehearsal"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+},
+{
+  "slug": "business-data-retention-deletion-acceptance-test",
+  "title": "Business Data Retention: Testing Deletion and Expiry Rules",
+  "seoTitle": "Business Data Retention and Deletion Acceptance Test",
+  "description": "Verify how business software expires test records, handles documented exceptions and prevents deleted data from reappearing after a restore.",
+  "category": "Custom software",
+  "keyword": "business data retention testing",
+  "relatedKeywords": [
+    "data deletion acceptance test",
+    "retention schedule software",
+    "deleted records backup restore"
+  ],
+  "publishAt": "2026-12-28T05:00:00.000Z",
+  "cover": "/editorial/automation-handover-runbook.webp",
+  "alt": "Illustration of operational workflow and handover checks.",
+  "summary": "A data retention test verifies that records past an approved retention threshold are handled according to policy, that documented holds are respected and that restored backups do not silently reintroduce data into normal use. Use synthetic records and the organisation’s approved rules, not arbitrary expiry periods.",
+  "intro": "Deleting an old row from a dashboard may not remove its values from search results, exports or downstream systems. Before commissioning a retention workflow, ask the provider to demonstrate where data exists and which system owns its lifecycle.",
+  "sections": [
+    {
+      "heading": "Map the data and approved policy",
+      "paragraphs": [
+        "List one data category such as past enquiries; name its purpose, policy owner, retention trigger, action and any approved exception. UK ICO storage-limitation guidance explains that personal data should not be held longer than needed for its purpose, with context-specific policies. Ask your privacy or legal adviser to define the applicable requirements. This exercise tests software behaviour, not legal compliance."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Create expiry fixtures",
+      "paragraphs": [
+        "Create synthetic enquiry A before the approved cut-off, B exactly at the cut-off, C after it and D with a documented simulated hold. Test the agreed inclusive or exclusive boundary and the expected action for each. Expiry is not necessarily deletion: the authorised rule might require anonymisation or restricted archival. Make the expected outcome explicit."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Inspect the affected destinations",
+      "paragraphs": [
+        "After the job runs, test the relevant authorised views: search, list, detail API, permitted exports and any connected index. A generic disappearance from the list alone does not demonstrate the required action. Verify that records not due for expiry and held records are unchanged. Check the exception log with identifiers and reasons, without retaining deleted field values unnecessarily."
+      ],
+      "points": []
+    },
+    {
+      "heading": "Test a restore without resurrecting records",
+      "paragraphs": [
+        "Use a separate controlled environment to restore a fictional earlier backup. Apply the agreed expiry and deletion reconciliation before opening it to ordinary users. Verify the retention action remains effective. Record the run identifier, evidence, unresolved connected systems and named owner who decides next steps; do not erase an actual company backup during this exercise."
+      ],
+      "points": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do all records have the same retention period?",
+      "answer": "No. The organisation must define retention based on applicable duties and the purpose of the data."
+    },
+    {
+      "question": "Can a backup make deleted information available again?",
+      "answer": "Yes, if a restore overlooks later retention actions. Test how the system reconciles those actions before normal access resumes."
+    }
+  ],
+  "links": [
+    {
+      "label": "ICO: Storage limitation principle",
+      "href": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"
+    },
+    {
+      "label": "Related: business database restore acceptance test",
+      "href": "https://www.apexaailabs.com/blog/business-database-restore-acceptance-test"
+    },
+    {
+      "label": "Apexa AI Labs: Custom software",
+      "href": "https://www.apexaailabs.com/services/software"
+    }
+  ]
+}
+);
